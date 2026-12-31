@@ -5,6 +5,10 @@
 # dependabot bumps. Do NOT co-install pytest-homeassistant-custom-component
 # (overlapping fixtures).
 pytest-homeassistant==2026.12.2
+# Home Assistant 2026.12.2 uses habluetooth 7.2.1. pytest-homeassistant does not pin
+# it, and habluetooth 10 dropped habluetooth.util.recover_adapter, which its
+# fixtures patch.
+habluetooth==7.2.1
 # pytest-homeassistant does not ship pytest-cov (phcc did); pin to HA core's
 # requirements_test.txt version for pytest.ini's --cov-fail-under gate.
 pytest-cov==7.1.0
