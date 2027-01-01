@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import asyncio
 import gc
-import inspect
 import logging
 import math
 import time
@@ -114,8 +113,16 @@ SAVE_MIN_INTERVAL = 300  # seconds (5 min)
 # correct no-op there.
 # ponytail: signature guard, drop it and pass serialize_in_event_loop=False
 # unconditionally once the manifest/hacs floor reaches 2025.12.0.
+# The names are read from the code object, not inspect.signature(): on Python
+# 3.14 signature() evaluates the annotations, and since HA 2027.1 Store.__init__
+# annotates ConfigEntry, which storage.py imports only for type checking
+# (NameError at import).
+_STORE_INIT_CODE = Store.__init__.__code__
 _STORE_HAS_SERIALIZE_FLAG = (
-    "serialize_in_event_loop" in inspect.signature(Store.__init__).parameters
+    "serialize_in_event_loop"
+    in _STORE_INIT_CODE.co_varnames[
+        : _STORE_INIT_CODE.co_argcount + _STORE_INIT_CODE.co_kwonlyargcount
+    ]
 )
 
 

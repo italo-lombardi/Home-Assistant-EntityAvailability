@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.8.4] - Unreleased
+
+### Fixed
+- The integration did not load on Home Assistant 2027.1 (`NameError: name 'ConfigEntry' is not defined`). The `Store` serialize check no longer evaluates annotations (#173).
+
+### Changed
+- Tests pin `habluetooth==7.2.1`, the version Home Assistant 2026.12.2 uses. habluetooth 10 no longer has `habluetooth.util.recover_adapter`, which the pytest-homeassistant fixtures patch, so every test errored at setup.
+
 ## [0.8.3] - 2026-12-08
 
 ### Changed
